@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Empathy Museum – Persona Test</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f6f6f6;
+  color: #222;
+  max-width: 800px;
+  margin: auto;
+  padding: 20px;
+}
+h1 { text-align: center; }
+.question { margin-bottom: 25px; }
+label { display: block; margin: 6px 0; cursor: pointer; }
+button {
+  padding: 12px 20px;
+  font-size: 16px;
+  cursor: pointer;
+}
+#result {
+  margin-top: 40px;
+  padding: 20px;
+  background: white;
+  border-radius: 8px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Empathy Museum – Persona Test</h1>
+
+<form id="testForm">
+
+<!-- QUESTIONS -->
+<script>
+const questions = [
+  "When you enter a museum, what are you mostly looking for?",
+  "Which thought comes to you most often?",
+  "In emotional situations, you usually…",
+  "What affects you the most?",
+  "When life feels heavy, you prefer to…",
+  "What kind of experience stays with you the longest?",
+  "Which sentence frustrates you the most?",
+  "How do you usually feel in social spaces?",
+  "What do you need most from an empathy-focused museum?",
+  "Which sentence feels most true to you?"
+];
+
+const answers = [
+  [
+    "A. To understand myself better",
+    "B. To feel connected to others",
+    "C. To feel safe and emotionally lighter",
+    "D. To explore deep ideas and emotions",
+    "E. To feel seen and included"
+  ],
+  [
+    "A. Who am I really becoming?",
+    "B. How can I support people better?",
+    "C. I’m trying to heal from something.",
+    "D. There must be more meaning behind this.",
+    "E. I don’t feel like I fully belong."
+  ]
+];
+
+// render questions
+document.write(questions.map((q, i) => `
+  <div class="question">
+    <strong>${i+1}. ${q}</strong>
+    ${["A","B","C","D","E"].map(l => `
+      <label>
+        <input type="radio" name="q${i}" value="${l}" required>
+        ${answers[i]?.find(a => a.startsWith(l)) || l}
+      </label>
+    `).join("")}
+  </div>
+`).join(""));
+</script>
+
+<button type="submit">See My Result</button>
+</form>
+
+<div id="result"></div>
+
+<script>
+document.getElementById("testForm").onsubmit = function(e) {
+  e.preventDefault();
+
+  const scores = {A:0, B:0, C:0, D:0, E:0};
+
+  for(let i=0;i<10;i++){
+    const val = document.querySelector(`input[name="q${i}"]:checked`).value;
+    scores[val]++;
+  }
+
+  const top = Object.keys(scores).reduce((a,b)=>scores[a]>scores[b]?a:b);
+
+  const personas = {
+    A: ["Self Explorer", "You are in a phase of searching for meaning, identity, and emotional clarity."],
+    B: ["Connector", "You care deeply about others and value empathy in communication."],
+    C: ["Healing Searcher", "You are carrying emotional weight, yet you are still moving forward."],
+    D: ["Sensitive Thinker", "You experience the world deeply — emotionally and intellectually."],
+    E: ["Outsider", "You often feel unseen, unheard, or left out — yet deeply aware."]
+  };
+
+  document.getElementById("result").innerHTML = `
+    <h2>${personas[top][0]}</h2>
+    <p>${personas[top][1]}</p>
+  `;
+};
+</script>
+
+</body>
+</html>
